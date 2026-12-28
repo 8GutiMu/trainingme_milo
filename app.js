@@ -1,3 +1,7 @@
+if (!localStorage.getItem("historialReiniciado20261228")) {
+  localStorage.removeItem("miHistorial");
+  localStorage.setItem("historialReiniciado20261228", "1");
+}
 let ejercicios = [];
 let rutinaActual = "";
 let actual = 0;
@@ -76,37 +80,68 @@ inRepsDistintas.addEventListener("change", function () {
 });
 
 function rutinasPrecargadas() {
+  const movilidad = { nombre: "Movilidad suave", tipo: "tiempo", datos: "5 min", segundos: 300 };
+  const sesionA = [
+    { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
+    { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
+    { nombre: "Extensión de cuádriceps", tipo: "series", series: 2, reps: 10, peso: 22.5, datos: "2 series × 10 reps · 22.5", segundos: 130 },
+    { nombre: "Press de pecho", tipo: "series", series: 3, reps: 10, peso: 30, datos: "3 series × 10 reps · 30", segundos: 130 },
+    { nombre: "Pullover en máquina", tipo: "series", series: 3, reps: 10, peso: 30, datos: "3 series × 10 reps · 30", segundos: 130 },
+    { nombre: "Plancha", tipo: "series", series: 3, reps: 40, peso: 0, sinPeso: true, datos: "3 series × 40 seg", segundos: 130 },
+    { nombre: "Curl en polea (opcional)", tipo: "series", series: 2, reps: 10, peso: 7.5, datos: "2 series × 10 reps · 7.5", segundos: 130 },
+    { nombre: "Tríceps en polea (opcional)", tipo: "series", series: 2, reps: 10, peso: 17.5, datos: "2 series × 10 reps · 17.5", segundos: 130 },
+    movilidad
+  ];
+  const sesionB = [
+    { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
+    { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
+    { nombre: "Salto a cajón", tipo: "series", series: 3, reps: 5, peso: 0, sinPeso: true, datos: "3 series × 5 reps · sin peso", segundos: 130 },
+    { nombre: "Salto vertical", tipo: "series", series: 3, reps: 5, peso: 0, sinPeso: true, datos: "3 series × 5 reps · sin peso", segundos: 130 },
+    { nombre: "Patada de glúteo en polea", tipo: "series", series: 3, reps: 12, peso: 7.5, datos: "3 series por pierna · 7.5", segundos: 130 },
+    { nombre: "Press de hombro", tipo: "series", series: 3, reps: 8, peso: 30, datos: "3 series × 8 reps · 30", segundos: 130 },
+    { nombre: "Jalón al pecho", tipo: "series", series: 3, reps: 8, peso: 35, datos: "3 series × 8 reps · 35", segundos: 130 },
+    { nombre: "Extensión de cuádriceps", tipo: "series", series: 2, reps: 10, peso: 22.5, datos: "2 series × 10 reps · 22.5", segundos: 130 },
+    { nombre: "Curl femoral sentado", tipo: "series", series: 2, reps: 10, peso: 30, datos: "2 series × 10 reps · 30", segundos: 130 },
+    { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 0, sinPeso: true, datos: "3 series × 8 reps por lado · sin peso", segundos: 130 },
+    { nombre: "Talones en escalón", tipo: "series", series: 2, reps: 12, peso: 0, sinPeso: true, datos: "2 series × 12 reps · sin peso", segundos: 130 },
+    movilidad
+  ];
+  const box = [
+    { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
+    { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
+    { nombre: "Ponte los guantes", tipo: "tiempo", datos: "10 seg", segundos: 10 },
+    { nombre: "Box", tipo: "series", series: 5, reps: 1, peso: 0, sinPeso: true, datos: "5 rounds · costalito · sin peso", segundos: 120, descansoMarcado: true, descansoSegundos: 30, detalleSeries: ["Costalito 1: 1-2 fuerte", "Costalito 2: 1-2-gancho", "Costalito 3: recto-gancho-recto + cabeceo", "Costalito 4: combinación libre fuerte", "Costalito 5: 1-2-gancho-recto + cabeceo"] },
+    movilidad
+  ];
+  const bMasBox = sesionB.slice(0, 4).concat([
+    { nombre: "Ponte los guantes", tipo: "tiempo", datos: "10 seg", segundos: 10 },
+    box[3]
+  ], sesionB.slice(4));
   return {
-    "Día fuerte": [
-      { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
-      { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
-      { nombre: "Salto a cajón", tipo: "series", series: 3, reps: 5, peso: 0, sinPeso: true, datos: "3 series × 5 reps", segundos: 130 },
-      { nombre: "Salto vertical", tipo: "series", series: 3, reps: 5, peso: 0, sinPeso: true, datos: "3 series × 5 reps", segundos: 130 },
-      { nombre: "Extensión de cuádriceps", tipo: "series", series: 2, reps: 10, peso: 22.5, datos: "2 series × 10 reps · 22.5", segundos: 130 },
-      { nombre: "Patada de glúteo en polea", tipo: "series", series: 3, reps: 12, peso: 7.5, datos: "3 series × 12 reps · 7.5", segundos: 130 },
-      { nombre: "Press de pecho", tipo: "series", series: 3, reps: 10, peso: 30, datos: "3 series × 10 reps · 30", segundos: 130 },
-      { nombre: "Jalón al pecho", tipo: "series", series: 3, reps: 8, peso: 35, datos: "3 series × 8 reps · 35", segundos: 130 },
-      { nombre: "Pullover en máquina", tipo: "series", series: 3, reps: 10, peso: 30, datos: "3 series × 10 reps · 30", segundos: 130 },
-      { nombre: "Press de hombro", tipo: "series", series: 3, reps: 8, peso: 30, datos: "3 series × 8 reps · 30", segundos: 130 },
-      { nombre: "Curl en polea", tipo: "series", series: 3, reps: 12, peso: 7.5, datos: "3 series × 12 reps · 7.5", segundos: 130 },
-      { nombre: "Tríceps en polea", tipo: "series", series: 3, reps: 12, peso: 17.5, datos: "3 series × 12 reps · 17.5", segundos: 130 },
-      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 0, sinPeso: true, datos: "3 series × 8 reps por lado", segundos: 130 },
-      { nombre: "Plancha", tipo: "tiempo", datos: "1 min", segundos: 60 }
-    ],
-    "Box - Costalito": [
-      { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
-      { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
-      { nombre: "Ponte los guantes", tipo: "tiempo", datos: "1 min", segundos: 10 },
-      { nombre: "Box", tipo: "series", series: 5, reps: 1, peso: 0, sinPeso: true, datos: "5 series · costalito", segundos: 120, descansoMarcado: true, descansoSegundos: 30, detalleSeries: ["Costalito 1: 1-2 fuerte", "Costalito 2: 1-2-gancho", "Costalito 3: recto-gancho-recto + cabeceo", "Costalito 4: combinación libre fuerte", "Costalito 5: 1-2-gancho-recto + cabeceo"] },
-      { nombre: "Movilidad suave", tipo: "tiempo", datos: "5 min", segundos: 300 }
-    ],
+    "Sesión A — sábado": sesionA,
+    "Sesión B — miércoles": sesionB,
     "Día leve": [
       { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
       { nombre: "Caminadora tranquila", tipo: "tiempo", datos: "20 min", segundos: 1200 },
-      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 0, sinPeso: true, datos: "3 series × 8 reps por lado", segundos: 130 },
+      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 0, sinPeso: true, datos: "3 series × 8 reps por lado · sin peso", segundos: 130 },
       { nombre: "Plancha", tipo: "tiempo", datos: "1 min", segundos: 60 },
-      { nombre: "Movilidad suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
+      movilidad,
       { nombre: "Aparatito de las 3 bolitas", tipo: "tiempo", datos: "3 min", segundos: 180 }
+    ],
+    "Box - Costalito": box,
+    "Movilidad suave": [
+      { nombre: "Círculos de tobillo", tipo: "tiempo", datos: "1 min", segundos: 60 },
+      { nombre: "Círculos de cadera", tipo: "tiempo", datos: "1 min", segundos: 60 },
+      { nombre: "Gato-vaca", tipo: "tiempo", datos: "1 min", segundos: 60 },
+      { nombre: "Estirar pantorrillas", tipo: "tiempo", datos: "1 min", segundos: 60 },
+      { nombre: "Abrir pecho y hombros", tipo: "tiempo", datos: "1 min", segundos: 60 },
+      { nombre: "Respirar lento", tipo: "tiempo", datos: "1 min", segundos: 60 }
+    ],
+    "Laterales suaves — casa": [
+      { nombre: "Equilibrio en un pie", tipo: "series", series: 2, reps: 30, peso: 0, sinPeso: true, datos: "2 series × 30 seg por lado · sin peso", segundos: 130 },
+      { nombre: "Desplante lateral lento", tipo: "series", series: 2, reps: 6, peso: 0, sinPeso: true, datos: "2 series × 6 reps por lado · sin peso", segundos: 130 },
+      { nombre: "Triangulito: aguante", tipo: "series", series: 2, reps: 20, peso: 0, sinPeso: true, datos: "2 series × 20 seg por lado · sin peso", segundos: 130 },
+      movilidad
     ]
   };
 }
@@ -129,8 +164,13 @@ function todasLasRutinas() {
   if (!rutinas) {
     rutinas = precargadas;
   } else {
+    delete rutinas["Día fuerte"];
+    delete rutinas["5 ene · B + Box"];
     Object.keys(precargadas).forEach(function (nombreRutina) {
       if (!rutinas[nombreRutina]) rutinas[nombreRutina] = precargadas[nombreRutina];
+      if (!rutinas[nombreRutina].some(function (e) { return e.nombre.toLowerCase().includes("movilidad"); })) {
+        rutinas[nombreRutina].push({ nombre: "Movilidad suave", tipo: "tiempo", datos: "5 min", segundos: 300 });
+      }
     });
     if (rutinas["Box - Costalito"] && !rutinas["Box - Costalito"].some(function (e) { return e.nombre === "Box"; })) {
       rutinas["Box - Costalito"] = precargadas["Box - Costalito"];
