@@ -281,3 +281,16 @@ body {
     radial-gradient(ellipse 90% 35% at 10% 105%, #E9E2D9 0, transparent 70%);
   min-height: 100vh;
 }
+
+/* mobile full */
+@media (max-width: 600px) {
+  body { padding: 0; }
+  .tarjeta {
+    max-width: none;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 48px 24px;
+  }
+  #pantallaRutinas { background: transparent; }
+}
