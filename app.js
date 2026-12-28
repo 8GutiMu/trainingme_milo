@@ -207,7 +207,7 @@ function cargarEjercicio() {
   inicioSerie = null;
   enPausa = false;
   tiempoPausado = 0;
-  btnPausa.innerHTML = "❚❚&nbsp; Pausa";
+  btnPausa.innerHTML = "<span class='iconoPausa'>||</span>&nbsp; Pausa";
   if (ej.tipo === "series") {
     const repsMostrar = ultimasReps !== null ? ultimasReps : ej.reps;
     const pesoMostrar = ultimoPeso !== null ? ultimoPeso : ej.peso;
@@ -234,7 +234,7 @@ function cargarEjercicio() {
     } else {
       tiempo.textContent = "";
     }
-    btnIniciar.innerHTML = "▶&nbsp; Iniciar serie";
+    btnIniciar.innerHTML = "›&nbsp; Iniciar serie";
     btnIniciar.style.display = "block";
     btnTermine.textContent = "Avísame cuando termines";
     btnTermine.style.display = "none";
@@ -242,7 +242,7 @@ function cargarEjercicio() {
     datos.innerHTML = "<div class='objetivoSerie'><div class='objetivoPill'>Objetivo</div><div class='objetivoTiempo'>" + ej.datos + "</div></div>";
     segundos = ej.segundos;
     mostrar();
-    btnIniciar.innerHTML = "▶&nbsp; Iniciar";
+    btnIniciar.innerHTML = "›&nbsp; Iniciar";
     btnIniciar.style.display = "block";
     btnTermine.textContent = "Terminé";
     btnTermine.style.display = "none";
@@ -414,7 +414,7 @@ btnIniciar.addEventListener("click", function () {
 btnPausa.addEventListener("click", function () {
   if (enPausa) {
     enPausa = false;
-    btnPausa.innerHTML = "❚❚&nbsp; Pausa";
+    btnPausa.innerHTML = "<span class='iconoPausa'>||</span>&nbsp; Pausa";
     if (inicioPausa) {
       tiempoPausado += Date.now() - inicioPausa;
       inicioPausa = null;
@@ -435,7 +435,7 @@ btnPausa.addEventListener("click", function () {
     }
   } else {
     enPausa = true;
-    btnPausa.innerHTML = "▶&nbsp; Seguir rutina";
+    btnPausa.innerHTML = "›&nbsp; Seguir rutina";
     inicioPausa = Date.now();
     clearInterval(intervalo);
     intervalo = null;

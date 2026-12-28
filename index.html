@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entrena con Milo</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#85866D">
 </head>
@@ -80,10 +80,10 @@
     <div class="tiempo" id="tiempo">0:00</div>
     <button class="principal" id="btnIniciar">Iniciar</button>
     <button class="principal" id="btnTermine">Terminé</button>
-    <button class="secundario" id="btnOcupado"><span class="iconoBoton">🏋</span><span><strong>Equipo ocupado</strong><small>Lo mandamos a la cola para después</small></span></button>
-    <button class="secundario" id="btnPausa">❚❚&nbsp; Pausa</button>
+    <button class="secundario" id="btnOcupado"><span class="iconoBoton">◍</span><span><strong>Equipo ocupado</strong><small>Lo mandamos a la cola para después</small></span></button>
+    <button class="secundario" id="btnPausa"><span class="iconoPausa">||</span>&nbsp; Pausa</button>
     <button class="secundario" id="btnTerminarEntrenamiento">⚑&nbsp; Terminar entrenamiento</button>
-    <button class="secundario" id="btnSaltar">▶▶&nbsp; Saltar ejercicio</button>
+    <button class="secundario" id="btnSaltar">»&nbsp; Saltar ejercicio</button>
   </div>
 
   <div class="tarjeta" id="pantallaResumen" style="display:none">
@@ -143,7 +143,7 @@
     </div>
   </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=5"></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
