@@ -80,8 +80,8 @@ function rutinasPrecargadas() {
     "Día fuerte": [
       { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
       { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
-      { nombre: "Salto a cajón", tipo: "series", series: 3, reps: 5, peso: 1, datos: "3 series × 5 reps", segundos: 130 },
-      { nombre: "Salto vertical", tipo: "series", series: 3, reps: 5, peso: 1, datos: "3 series × 5 reps", segundos: 130 },
+      { nombre: "Salto a cajón", tipo: "series", series: 3, reps: 5, peso: 0, sinPeso: true, datos: "3 series × 5 reps", segundos: 130 },
+      { nombre: "Salto vertical", tipo: "series", series: 3, reps: 5, peso: 0, sinPeso: true, datos: "3 series × 5 reps", segundos: 130 },
       { nombre: "Extensión de cuádriceps", tipo: "series", series: 2, reps: 10, peso: 22.5, datos: "2 series × 10 reps · 22.5", segundos: 130 },
       { nombre: "Patada de glúteo en polea", tipo: "series", series: 3, reps: 12, peso: 7.5, datos: "3 series × 12 reps · 7.5", segundos: 130 },
       { nombre: "Press de pecho", tipo: "series", series: 3, reps: 10, peso: 30, datos: "3 series × 10 reps · 30", segundos: 130 },
@@ -90,20 +90,20 @@ function rutinasPrecargadas() {
       { nombre: "Press de hombro", tipo: "series", series: 3, reps: 8, peso: 30, datos: "3 series × 8 reps · 30", segundos: 130 },
       { nombre: "Curl en polea", tipo: "series", series: 3, reps: 12, peso: 7.5, datos: "3 series × 12 reps · 7.5", segundos: 130 },
       { nombre: "Tríceps en polea", tipo: "series", series: 3, reps: 12, peso: 17.5, datos: "3 series × 12 reps · 17.5", segundos: 130 },
-      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 1, datos: "3 series × 8 reps por lado", segundos: 130 },
+      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 0, sinPeso: true, datos: "3 series × 8 reps por lado", segundos: 130 },
       { nombre: "Plancha", tipo: "tiempo", datos: "1 min", segundos: 60 }
     ],
     "Box - Costalito": [
       { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
       { nombre: "Rehab de tobillo", tipo: "tiempo", datos: "3 min", segundos: 180 },
       { nombre: "Ponte los guantes", tipo: "tiempo", datos: "1 min", segundos: 10 },
-      { nombre: "Box", tipo: "series", series: 5, reps: 1, peso: 1, datos: "5 series · costalito", segundos: 120, descansoMarcado: true, descansoSegundos: 30, detalleSeries: ["Costalito 1: 1-2 fuerte", "Costalito 2: 1-2-gancho", "Costalito 3: recto-gancho-recto + cabeceo", "Costalito 4: combinación libre fuerte", "Costalito 5: 1-2-gancho-recto + cabeceo"] },
+      { nombre: "Box", tipo: "series", series: 5, reps: 1, peso: 0, sinPeso: true, datos: "5 series · costalito", segundos: 120, descansoMarcado: true, descansoSegundos: 30, detalleSeries: ["Costalito 1: 1-2 fuerte", "Costalito 2: 1-2-gancho", "Costalito 3: recto-gancho-recto + cabeceo", "Costalito 4: combinación libre fuerte", "Costalito 5: 1-2-gancho-recto + cabeceo"] },
       { nombre: "Movilidad suave", tipo: "tiempo", datos: "5 min", segundos: 300 }
     ],
     "Día leve": [
       { nombre: "Bici suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
       { nombre: "Caminadora tranquila", tipo: "tiempo", datos: "20 min", segundos: 1200 },
-      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 1, datos: "3 series × 8 reps por lado", segundos: 130 },
+      { nombre: "Bicho muerto", tipo: "series", series: 3, reps: 8, peso: 0, sinPeso: true, datos: "3 series × 8 reps por lado", segundos: 130 },
       { nombre: "Plancha", tipo: "tiempo", datos: "1 min", segundos: 60 },
       { nombre: "Movilidad suave", tipo: "tiempo", datos: "5 min", segundos: 300 },
       { nombre: "Aparatito de las 3 bolitas", tipo: "tiempo", datos: "3 min", segundos: 180 }
@@ -207,29 +207,42 @@ function cargarEjercicio() {
   inicioSerie = null;
   enPausa = false;
   tiempoPausado = 0;
-  btnPausa.textContent = "Pausa";
+  btnPausa.innerHTML = "❚❚&nbsp; Pausa";
   if (ej.tipo === "series") {
     const repsMostrar = ultimasReps !== null ? ultimasReps : ej.reps;
     const pesoMostrar = ultimoPeso !== null ? ultimoPeso : ej.peso;
-    const detalleObj = ej.detalleSeries && ej.detalleSeries[serieActual - 1]; const detalle = detalleObj ? " · " + (typeof detalleObj === "string" ? detalleObj : detalleObj.nombre) : "";
-    datos.textContent =
-      "Serie " + serieActual + " de " + ej.series + detalle +
-      " · " + repsMostrar + " reps · peso " + pesoMostrar;
+    const detalleObj = ej.detalleSeries && ej.detalleSeries[serieActual - 1];
+    const detalle = detalleObj ? (typeof detalleObj === "string" ? detalleObj : detalleObj.nombre) : "";
+    let progreso = "<div class='progresoSeries'>";
+    for (let i = 1; i <= ej.series; i++) {
+      progreso += "<div class='pasoSerie" + (i === serieActual ? " activo" : "") + "'><div class='circuloSerie'>" + i + "</div><div>Serie " + i + "</div></div>";
+    }
+    progreso += "</div>";
+    const pesoTexto = ej.sinPeso || pesoMostrar === 0 ? "—" : pesoMostrar + "<span class='unidadPeso'> kg</span>";
+    const pesoEtiqueta = ej.sinPeso || pesoMostrar === 0 ? "sin peso" : "peso";
+    datos.innerHTML =
+      progreso +
+      (detalle ? "<div class='detalleSerie'>" + detalle + "</div>" : "") +
+      "<div class='objetivoSerie'><div class='objetivoPill'>Objetivo de la serie</div>" +
+      "<div class='datosGrandes'>" +
+        "<div class='datoGrande'><div class='datoNumero'>" + repsMostrar + "</div><div class='datoEtiqueta'>repeticiones</div></div>" +
+        "<div class='datoGrande'><div class='datoNumero'>" + pesoTexto + "</div><div class='datoEtiqueta'>" + pesoEtiqueta + "</div></div>" +
+      "</div></div>";
     if (ej.detalleSeries) {
       const detT = ej.detalleSeries && ej.detalleSeries[serieActual - 1]; segundos = detT && typeof detT === "object" ? detT.tiempo : (ej.segundos || 120);
       mostrar();
     } else {
       tiempo.textContent = "";
     }
-    btnIniciar.textContent = "Iniciar serie";
+    btnIniciar.innerHTML = "▶&nbsp; Iniciar serie";
     btnIniciar.style.display = "block";
     btnTermine.textContent = "Avísame cuando termines";
     btnTermine.style.display = "none";
   } else {
-    datos.textContent = ej.datos;
+    datos.innerHTML = "<div class='objetivoSerie'><div class='objetivoPill'>Objetivo</div><div class='objetivoTiempo'>" + ej.datos + "</div></div>";
     segundos = ej.segundos;
     mostrar();
-    btnIniciar.textContent = "Iniciar";
+    btnIniciar.innerHTML = "▶&nbsp; Iniciar";
     btnIniciar.style.display = "block";
     btnTermine.textContent = "Terminé";
     btnTermine.style.display = "none";
@@ -289,6 +302,11 @@ inTipo.addEventListener("change", function () {
   }
 });
 
+const inSinPeso = document.getElementById("inSinPeso");
+const inPeso = document.getElementById("inPeso");
+inSinPeso.addEventListener("change", function () {
+  inPeso.style.display = inSinPeso.checked ? "none" : "block";
+});
 inDescansoMarcado.addEventListener("change", function () {
   inDescansoSegundos.style.display = inDescansoMarcado.checked ? "block" : "none";
 });
@@ -302,9 +320,9 @@ btnAgregar.addEventListener("click", function () {
   } else {
     const series = Math.max(1, Number(document.getElementById("inSeries").value) || 1);
     const reps = Math.max(1, Number(document.getElementById("inReps").value) || 1);
-    const peso = Math.max(1, Number(document.getElementById("inPeso").value) || 1);
+    const peso = inSinPeso.checked ? 0 : Math.max(1, Number(document.getElementById("inPeso").value) || 1);
     const detalleSeries = inRepsDistintas.checked && seriesDistintasTemp.length ? seriesDistintasTemp.slice() : null;
-    ejercicios.push({ nombre: nombreEj, tipo: "series", series: detalleSeries ? detalleSeries.length : series, reps: reps, peso: peso, datos: (detalleSeries ? detalleSeries.length : series) + " series", segundos: detalleSeries ? detalleSeries[0].tiempo : 120, descansoMarcado: inDescansoMarcado.checked, descansoSegundos: Math.max(1, Number(inDescansoSegundos.value) || 30), detalleSeries: detalleSeries });
+    ejercicios.push({ nombre: nombreEj, tipo: "series", series: detalleSeries ? detalleSeries.length : series, reps: reps, peso: peso, sinPeso: inSinPeso.checked, datos: (detalleSeries ? detalleSeries.length : series) + " series × " + reps + " reps" + (inSinPeso.checked ? " · sin peso" : " · " + peso), segundos: detalleSeries ? detalleSeries[0].tiempo : 120, descansoMarcado: inDescansoMarcado.checked, descansoSegundos: Math.max(1, Number(inDescansoSegundos.value) || 30), detalleSeries: detalleSeries });
     seriesDistintasTemp = [];
     pintarSeriesDistintasTemp();
   }
@@ -396,7 +414,7 @@ btnIniciar.addEventListener("click", function () {
 btnPausa.addEventListener("click", function () {
   if (enPausa) {
     enPausa = false;
-    btnPausa.textContent = "Pausa";
+    btnPausa.innerHTML = "❚❚&nbsp; Pausa";
     if (inicioPausa) {
       tiempoPausado += Date.now() - inicioPausa;
       inicioPausa = null;
@@ -417,7 +435,7 @@ btnPausa.addEventListener("click", function () {
     }
   } else {
     enPausa = true;
-    btnPausa.textContent = "Seguir rutina";
+    btnPausa.innerHTML = "▶&nbsp; Seguir rutina";
     inicioPausa = Date.now();
     clearInterval(intervalo);
     intervalo = null;
@@ -639,6 +657,10 @@ const editNombre = document.getElementById("editNombre");
 const editSeries = document.getElementById("editSeries");
 const editReps = document.getElementById("editReps");
 const editPeso = document.getElementById("editPeso");
+const editSinPeso = document.getElementById("editSinPeso");
+editSinPeso.addEventListener("change", function () {
+  editPeso.style.display = editSinPeso.checked ? "none" : "block";
+});
 const editMinutos = document.getElementById("editMinutos");
 const editCamposSeries = document.getElementById("editCamposSeries");
 const editCamposTiempo = document.getElementById("editCamposTiempo");
@@ -668,7 +690,9 @@ function abrirEditar(i) {
     editCamposTiempo.style.display = "none";
     editSeries.value = ej.series;
     editReps.value = ej.reps;
+    editSinPeso.checked = !!ej.sinPeso || ej.peso === 0;
     editPeso.value = ej.peso;
+    editPeso.style.display = editSinPeso.checked ? "none" : "block";
   }
   editRepsDistintas.checked = !!(ej.detalleSeries && ej.detalleSeries.length);
   editDetalleSeries.value = ej.detalleSeries ? ej.detalleSeries.map(function (x) { return typeof x === "string" ? x : x.nombre; }).join("\n") : "";
@@ -695,8 +719,9 @@ btnGuardarEditar.addEventListener("click", function () {
   } else {
     ej.series = Math.max(1, Number(editSeries.value) || 1);
     ej.reps = Math.max(1, Number(editReps.value) || 1);
-    ej.peso = Math.max(1, Number(editPeso.value) || 1);
-    ej.datos = ej.series + " series × " + ej.reps + " reps · " + ej.peso;
+    ej.sinPeso = editSinPeso.checked;
+    ej.peso = editSinPeso.checked ? 0 : Math.max(1, Number(editPeso.value) || 1);
+    ej.datos = ej.series + " series × " + ej.reps + " reps" + (ej.sinPeso ? " · sin peso" : " · " + ej.peso);
   }
   ej.detalleSeries = editRepsDistintas.checked ? editDetalleSeries.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean) : null;
   if (ej.detalleSeries && ej.detalleSeries.length) ej.series = ej.detalleSeries.length;
@@ -770,9 +795,12 @@ let seriePendiente = null;
 function abrirModalSerie(ej, repsEsperadas, pesoEsperado, duracion) {
   seriePendiente = { ej: ej, duracion: duracion };
   tituloSerie.textContent = ej.nombre;
-  textoSerie.textContent = "Serie " + serieActual + " de " + ej.series + " · ¿Lograste las " + repsEsperadas + " repeticiones? ¿Usaste el peso " + pesoEsperado + "?";
+  textoSerie.textContent = ej.sinPeso || pesoEsperado === 0
+    ? "Serie " + serieActual + " de " + ej.series + " · ¿Lograste las " + repsEsperadas + " repeticiones? Sin peso."
+    : "Serie " + serieActual + " de " + ej.series + " · ¿Lograste las " + repsEsperadas + " repeticiones? ¿Usaste el peso " + pesoEsperado + "?";
   serieReps.value = repsEsperadas;
   seriePeso.value = pesoEsperado;
+  seriePeso.style.display = ej.sinPeso || pesoEsperado === 0 ? "none" : "block";
   modalSerie.style.display = "flex";
 }
 
@@ -780,8 +808,8 @@ btnGuardarSerie.addEventListener("click", function () {
   if (!seriePendiente) return;
   const ej = seriePendiente.ej;
   ultimasReps = Math.max(1, Number(serieReps.value) || 1);
-  ultimoPeso = Math.max(1, Number(seriePeso.value) || 1);
-  registro.push({ ejercicio: ej.nombre, serie: serieActual, reps: ultimasReps, peso: ultimoPeso, duracion: seriePendiente.duracion });
+  ultimoPeso = ej.sinPeso ? 0 : Math.max(1, Number(seriePeso.value) || 1);
+  registro.push({ ejercicio: ej.nombre, serie: serieActual, reps: ultimasReps, peso: ej.sinPeso ? "sin peso" : ultimoPeso, duracion: seriePendiente.duracion });
   modalSerie.style.display = "none";
   seriePendiente = null;
   if (serieActual < ej.series) {

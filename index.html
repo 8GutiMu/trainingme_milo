@@ -58,6 +58,10 @@
     <div id="camposSeries">
       <input id="inSeries" type="number" min="1" placeholder="¿Cuántas series?">
       <input id="inReps" type="number" min="1" placeholder="¿Cuántas repeticiones?">
+      <label style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;text-align:left">
+        <span>Sin peso</span>
+        <input id="inSinPeso" type="checkbox" style="width:auto;margin:0">
+      </label>
       <input id="inPeso" type="number" min="1" placeholder="¿Qué peso vas a usar?">
     </div>
 
@@ -70,16 +74,16 @@
   </div>
 
   <div class="tarjeta" id="pantallaEntrenar" style="display:none">
-    <div class="etiqueta">HOY · SESIÓN FUERTE</div>
+    <div class="etiqueta">YOUR TRAINING</div>
     <h1 id="nombre">Agrega tu primer ejercicio</h1>
     <div class="datos" id="datos"></div>
     <div class="tiempo" id="tiempo">0:00</div>
     <button class="principal" id="btnIniciar">Iniciar</button>
     <button class="principal" id="btnTermine">Terminé</button>
-    <button class="secundario" id="btnOcupado">Equipo ocupado</button>
-    <button class="secundario" id="btnPausa">Pausa</button>
-    <button class="secundario" id="btnTerminarEntrenamiento">Terminar entrenamiento</button>
-    <button class="secundario" id="btnSaltar">No hacer este ejercicio hoy</button>
+    <button class="secundario" id="btnOcupado"><span class="iconoBoton">🏋</span><span><strong>Equipo ocupado</strong><small>Lo mandamos a la cola para después</small></span></button>
+    <button class="secundario" id="btnPausa">❚❚&nbsp; Pausa</button>
+    <button class="secundario" id="btnTerminarEntrenamiento">⚑&nbsp; Terminar entrenamiento</button>
+    <button class="secundario" id="btnSaltar">▶▶&nbsp; Saltar ejercicio</button>
   </div>
 
   <div class="tarjeta" id="pantallaResumen" style="display:none">
@@ -115,6 +119,10 @@
       <div id="editCamposSeries">
         <input id="editSeries" type="number" min="1" placeholder="¿Cuántas series?">
         <input id="editReps" type="number" min="1" placeholder="¿Cuántas repeticiones?">
+        <label style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;text-align:left">
+          <span>Sin peso</span>
+          <input id="editSinPeso" type="checkbox" style="width:auto;margin:0">
+        </label>
         <input id="editPeso" type="number" min="1" placeholder="¿Qué peso vas a usar?">
       </div>
       <div id="editCamposTiempo" style="display:none">
