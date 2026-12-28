@@ -4,9 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entrena con Milo</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#85866D">
+<style id="proceso-inline">
+#pantallaEntrenar{background:transparent;box-shadow:none}
+#pantallaEntrenar h1{font-size:46px;line-height:1.05;margin:18px 0 24px}
+.progresoSeries{display:flex;justify-content:space-between;position:relative;margin:8px 18px 26px;color:#66564A;font-size:15px}
+.progresoSeries::before{content:"";position:absolute;left:34px;right:34px;top:24px;border-top:2px solid #D8CFC2}
+.pasoSerie{position:relative;z-index:1;text-align:center}
+.circuloSerie{width:48px;height:48px;margin:0 auto 8px;border-radius:50%;background:#D8CFC2;color:#66564A;display:flex;align-items:center;justify-content:center;font-size:20px}
+.pasoSerie.activo .circuloSerie{background:#85866D;color:#fff}
+.objetivoSerie{background:rgba(255,255,255,.72);border-radius:28px;padding:22px 18px 26px;box-shadow:0 14px 34px rgba(102,86,74,.08);margin-top:18px}
+.objetivoPill{display:inline-block;background:#E9E2D9;color:#66564A;border-radius:999px;padding:9px 22px;font-size:17px}
+.objetivoSerie .datosGrandes{display:flex;margin-top:20px;gap:0}
+.objetivoSerie .datoGrande{flex:1;background:transparent;padding:4px}
+.objetivoSerie .datoGrande+.datoGrande{border-left:1px solid #AAA092}
+.objetivoSerie .datoNumero{font-family:"Playfair Display",serif;font-size:54px;font-weight:400}
+.unidadPeso{font-size:30px}.objetivoSerie .datoEtiqueta{font-size:17px;color:#66564A}
+#pantallaEntrenar button{padding:20px;font-size:20px;border-radius:28px}
+#btnOcupado{background:#E9E2D9;color:#34362F;text-align:left;display:flex;align-items:center;gap:18px}
+#btnOcupado strong{display:block;font-size:20px;font-weight:400}
+#btnOcupado small{display:block;color:#66564A;font-size:15px;margin-top:4px}
+#btnPausa,#btnTerminarEntrenamiento,#btnSaltar{background:rgba(245,241,234,.55);border:1px solid #AAA092;color:#34362F;box-shadow:none}
+</style>
 </head>
 <body>
 
@@ -143,7 +164,7 @@
     </div>
   </div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");

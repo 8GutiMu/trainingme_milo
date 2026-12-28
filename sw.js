@@ -1,4 +1,4 @@
-const CACHE = "entrena-con-milo-v5";
+const CACHE = "entrena-con-milo-v6";
 const ARCHIVOS = ["index.html", "style.css", "app.js", "manifest.json"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS); }));

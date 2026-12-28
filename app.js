@@ -111,6 +111,18 @@ function rutinasPrecargadas() {
   };
 }
 
+function normalizarSinPeso(rutinas) {
+  Object.values(rutinas).forEach(function (lista) {
+    lista.forEach(function (ej) {
+      const n = (ej.nombre || "").toLowerCase();
+      if ((n.includes("salto") || n.includes("bicho") || n === "box") && (ej.peso === 1 || ej.peso === 0)) {
+        ej.sinPeso = true;
+        ej.peso = 0;
+      }
+    });
+  });
+  return rutinas;
+}
 function todasLasRutinas() {
   let rutinas = JSON.parse(localStorage.getItem("misRutinas"));
   const precargadas = rutinasPrecargadas();
@@ -124,6 +136,7 @@ function todasLasRutinas() {
       rutinas["Box - Costalito"] = precargadas["Box - Costalito"];
     }
   }
+  rutinas = normalizarSinPeso(rutinas);
   localStorage.setItem("misRutinas", JSON.stringify(rutinas));
   return rutinas;
 }
