@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrena con Milo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#85866D">
+</head>
+<body>
+
+  <div class="tarjeta" id="pantallaRutinas">
+    <div class="etiqueta">YOUR TRAINING</div>
+    <h1>Tu rutina de hoy</h1>
+
+    <div class="etiqueta" style="margin-top:24px">CREA UNA RUTINA NUEVA</div>
+    <input id="inRutina" placeholder="Ej. Día pesado, Día leve, Brazos">
+    <button class="principal" id="btnCrearRutina">Crear rutina</button>
+
+    <div class="etiqueta" style="margin-top:24px">O ESCOGE UNA GUARDADA</div>
+    <select id="selRutina"></select>
+    <button class="secundario" id="btnCargarRutina">Usar esta rutina hoy</button>
+    <button class="secundario" id="btnVerHistorial">Ver historial por días</button>
+  </div>
+
+  <div class="tarjeta" id="pantallaAgregar" style="display:none">
+    <h1 id="tituloRutina">Mi rutina</h1>
+    <div id="listaRutina"></div>
+    <button class="principal" id="btnIniciarRutina">Iniciar rutina</button>
+
+    <h1 style="margin-top:32px">Agrega tu ejercicio</h1>
+    <input id="inNombre" placeholder="¿Cuál es tu ejercicio?">
+
+    <select id="inTipo">
+      <option value="series">Por series</option>
+      <option value="tiempo">Por tiempo (calentamiento, cardio)</option>
+    </select>
+
+    <label id="labelRepsDistintas" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;text-align:left">
+      <span>Cada serie es distinta</span>
+      <input id="inRepsDistintas" type="checkbox" style="width:auto;margin:0">
+    </label>
+    <div id="seriesDistintasBuilder" style="display:none;text-align:left;margin-top:12px">
+      <div class="etiqueta">AGREGA CADA SERIE</div>
+      <input id="inSerieNombre" placeholder="Nombre de esta serie. Ej. 1-2 fuerte">
+      <input id="inSerieTiempo" type="number" min="1" placeholder="Tiempo en segundos. Ej. 120">
+      <input id="inSerieDescanso" type="number" min="1" placeholder="Descanso después, en segundos. Ej. 30">
+      <button class="secundario" id="btnAgregarSerieDistinta">+ Agregar esta serie</button>
+      <div id="listaSeriesDistintas"></div>
+    </div>
+    <label id="labelDescansoMarcado" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;text-align:left">
+      <span>Descanso marcado entre series</span>
+      <input id="inDescansoMarcado" type="checkbox" style="width:auto;margin:0">
+    </label>
+    <input id="inDescansoSegundos" type="number" min="1" placeholder="¿Cuántos segundos de descanso? Ej. 30" style="display:none">
+    <div id="camposSeries">
+      <input id="inSeries" type="number" min="1" placeholder="¿Cuántas series?">
+      <input id="inReps" type="number" min="1" placeholder="¿Cuántas repeticiones?">
+      <input id="inPeso" type="number" min="1" placeholder="¿Qué peso vas a usar?">
+    </div>
+
+    <div id="camposTiempo" style="display:none">
+      <input id="inMinutos" type="number" min="1" placeholder="¿Cuántos minutos?">
+    </div>
+
+    <button class="principal" id="btnAgregar">Agregar a mi rutina</button>
+    <button class="secundario" id="btnVolver">Volver a mis rutinas</button>
+  </div>
+
+  <div class="tarjeta" id="pantallaEntrenar" style="display:none">
+    <div class="etiqueta">HOY · SESIÓN FUERTE</div>
+    <h1 id="nombre">Agrega tu primer ejercicio</h1>
+    <div class="datos" id="datos"></div>
+    <div class="tiempo" id="tiempo">0:00</div>
+    <button class="principal" id="btnIniciar">Iniciar</button>
+    <button class="principal" id="btnTermine">Terminé</button>
+    <button class="secundario" id="btnOcupado">Equipo ocupado</button>
+    <button class="secundario" id="btnPausa">Pausa</button>
+    <button class="secundario" id="btnTerminarEntrenamiento">Terminar entrenamiento</button>
+    <button class="secundario" id="btnSaltar">No hacer este ejercicio hoy</button>
+  </div>
+
+  <div class="tarjeta" id="pantallaResumen" style="display:none">
+    <div class="etiqueta">YOUR TRAINING</div>
+    <h1>Resumen del día ♡</h1>
+    <div id="listaResumen"></div>
+    <button class="principal" id="btnVolverResumen">Volver a mis rutinas</button>
+  </div>
+
+
+  <div class="tarjeta" id="pantallaHistorial" style="display:none">
+    <div class="etiqueta">YOUR TRAINING</div>
+    <h1>Historial por días</h1>
+    <div id="listaHistorial"></div>
+    <button class="principal" id="btnVolverHistorial">Volver a mis rutinas</button>
+  </div>
+
+  <div id="modalSerie" style="display:none">
+    <div class="tarjeta" id="cuadroSerie">
+      <div class="etiqueta">YOUR TRAINING</div>
+      <h1 id="tituloSerie">Serie terminada</h1>
+      <div class="datos" id="textoSerie"></div>
+      <input id="serieReps" type="number" min="1" placeholder="¿Cuántas repeticiones hiciste?">
+      <input id="seriePeso" type="number" min="1" placeholder="¿Qué peso usaste?">
+      <button class="principal" id="btnGuardarSerie">Guardar serie</button>
+    </div>
+  </div>
+
+  <div id="modalEditar" style="display:none">
+    <div class="tarjeta" id="cuadroEditar">
+      <h1>Editar ejercicio</h1>
+      <input id="editNombre" placeholder="Nombre del ejercicio">
+      <div id="editCamposSeries">
+        <input id="editSeries" type="number" min="1" placeholder="¿Cuántas series?">
+        <input id="editReps" type="number" min="1" placeholder="¿Cuántas repeticiones?">
+        <input id="editPeso" type="number" min="1" placeholder="¿Qué peso vas a usar?">
+      </div>
+      <div id="editCamposTiempo" style="display:none">
+        <input id="editMinutos" type="number" min="1" placeholder="¿Cuántos minutos?">
+      </div>
+      <label style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;text-align:left">
+        <span>Cada serie es distinta</span>
+        <input id="editRepsDistintas" type="checkbox" style="width:auto;margin:0">
+      </label>
+      <textarea id="editDetalleSeries" placeholder="Una serie por renglón" style="display:none;width:100%;box-sizing:border-box;padding:14px;margin-top:10px;border:1px solid #AAA092;border-radius:12px;background:#F5F1EA;font-size:16px;font-family:DM Sans,sans-serif;min-height:110px"></textarea>
+      <label style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;text-align:left">
+        <span>Descanso marcado entre series</span>
+        <input id="editDescansoMarcado" type="checkbox" style="width:auto;margin:0">
+      </label>
+      <input id="editDescansoSegundos" type="number" min="1" placeholder="¿Cuántos segundos de descanso? Ej. 30" style="display:none">
+      <button class="principal" id="btnGuardarEditar">Guardar cambios</button>
+      <button class="secundario" id="btnCancelarEditar">Cancelar</button>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>

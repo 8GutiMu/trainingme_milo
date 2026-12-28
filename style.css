@@ -1,0 +1,210 @@
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: #F5F1EA;
+  color: #34362F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+.tarjeta {
+  background: #E9E2D9;
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.etiqueta {
+  letter-spacing: 2px;
+  font-size: 12px;
+  color: #66564A;
+}
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  margin: 10px 0;
+}
+.datos { color: #66564A; }
+.tiempo {
+  font-size: 56px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  margin-top: 12px;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+}
+.principal { background: #85866D; color: #F5F1EA; }
+.secundario { background: #F5F1EA; color: #66564A; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-top: 10px;
+  border: 1px solid #AAA092;
+  border-radius: 12px;
+  background: #F5F1EA;
+  font-size: 16px;
+  font-family: "DM Sans", sans-serif;
+}
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 44px 14px 14px;
+  margin-top: 10px;
+  border: 1px solid #AAA092;
+  border-radius: 12px;
+  background-color: #F5F1EA;
+  font-size: 16px;
+  font-family: "DM Sans", sans-serif;
+  color: #34362F;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366564A' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+#listaRutina, #listaResumen {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 8px 20px;
+  margin-top: 16px;
+}
+#listaRutina:empty {
+  display: none;
+}
+#listaRutina > div, #listaResumen > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  border-bottom: 1px solid #E9E2D9;
+  padding: 18px 0;
+}
+#listaRutina > div:last-child, #listaResumen > div:last-child {
+  border-bottom: none;
+}
+.nombreEjercicio {
+  font-size: 20px;
+  font-weight: bold;
+  color: #34362F;
+}
+.datosEjercicio {
+  font-size: 14px;
+  color: #AAA092;
+  margin-top: 4px;
+}
+.icono {
+  width: auto;
+  padding: 6px;
+  margin: 0 0 0 8px;
+  background: transparent;
+  color: #AAA092;
+  font-size: 15px;
+}
+
+#modalEditar {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 54, 47, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+#cuadroEditar {
+  background: #F5F1EA;
+}
+
+.resumenStats {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 20px 8px;
+  margin: 16px 0;
+}
+.resumenStats > div { flex: 1; }
+.resumenStats > div + div { border-left: 1px solid #E9E2D9; }
+.resumenNumero { font-size: 28px; font-weight: bold; color: #34362F; }
+.resumenEtiqueta { font-size: 14px; color: #AAA092; }
+.pasoResumen {
+  display: flex;
+  gap: 14px;
+  text-align: left;
+  margin-top: 14px;
+}
+.numeroPaso {
+  background: #85866D;
+  color: #F5F1EA;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.tarjetaPaso {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px 20px;
+  flex: 1;
+}
+.chipTiempo {
+  background: #E9E2D9;
+  color: #66564A;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.filaPaso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.serieResumen {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 10px;
+  color: #66564A;
+}
+.chipSerie {
+  background: #E9E2D9;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.fechaResumen {
+  background: #E9E2D9;
+  color: #66564A;
+  border-radius: 999px;
+  padding: 8px 16px;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+#modalSerie {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 54, 47, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+#cuadroSerie { background: #F5F1EA; }
